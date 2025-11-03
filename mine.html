@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>From Raman 💖</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffb6c1, #ffe6f0);
+    font-family: "Comic Sans MS", cursive, sans-serif;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  h1, p {
+    color: #ff3366;
+    text-shadow: 2px 2px 8px #fff;
+  }
+
+  h1 { font-size: 3em; margin-bottom: 20px; }
+  p { font-size: 1.5em; margin: 10px 20px; line-height: 1.6; }
+
+  button {
+    padding: 15px 30px;
+    margin: 20px;
+    font-size: 1.5em;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0px 4px 10px rgba(255, 102, 178, 0.4);
+    transition: 0.3s;
+  }
+
+  #continueBtn, #nextBtn {
+    background-color: #ff4da6;
+    color: white;
+  }
+
+  #continueBtn:hover, #nextBtn:hover { background-color: #ff3385; transform: scale(1.1); }
+
+  #yes { background-color: #ff4da6; color: white; }
+  #no { background-color: #fff; color: #ff4da6; border: 2px solid #ff4da6; }
+
+  #yes:hover { background-color: #ff3385; transform: scale(1.1);}
+  #no:hover { background-color: #ffccd9; transform: scale(1.1);}
+
+  .heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: rgba(255, 0, 102, 0.7);
+    transform: rotate(45deg);
+    animation: floatUp 5s linear infinite;
+    border-radius: 2px;
+  }
+
+  .heart::before, .heart::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: rgba(255, 0, 102, 0.7);
+    border-radius: 50%;
+  }
+
+  .heart::before { top: -10px; left: 0; }
+  .heart::after { left: 10px; top: 0; }
+
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) rotate(45deg); opacity: 1; }
+    100% { transform: translateY(-10vh) rotate(45deg); opacity: 0; }
+  }
+
+  #section2, #yesNoSection { display: none; }
+</style>
+</head>
+<body>
+
+<!-- Section 1: First Message -->
+<div id="section1">
+  <h1>Hey You! 💌</h1>
+  <p>
+    I’ve been thinking about you every single day… 💖<br>
+    Your smile, your laughter, your little quirks — everything about you lights up my world 🌸<br><br>
+    Sometimes I catch myself smiling for no reason, and then I realize… it’s you I’m thinking of 😳💞
+  </p>
+  <button id="continueBtn">Continue… 🌹</button>
+</div>
+
+<!-- Section 2: Second Message -->
+<div id="section2">
+  <h1>Guess What? 🌸</h1>
+  <p>
+    Every time I imagine our future, I can’t help but smile… 😍<br>
+    I dream of holding your hand, sharing silly moments, and making each other laugh every day ✨<br><br>
+    You mean more to me than words can ever describe, and I just had to tell you… 💌
+  </p>
+  <button id="nextBtn">Will You Be Mine? 💖</button>
+</div>
+
+<!-- YES/NO Section -->
+<div id="yesNoSection">
+  <h1>Will You Be Mine? 💖</h1>
+  <button id="yes">YES 💕</button>
+  <button id="no">NO 😢</button>
+</div>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+<script>
+  // FIREBASE CONFIG
+  const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+    databaseURL: "https://YOUR_PROJECT_ID.firebaseio.com",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_PROJECT_ID.appspot.com",
+    messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+    appId: "YOUR_APP_ID"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const database = firebase.database();
+
+  // HEART ANIMATION
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = 4 + Math.random() * 3 + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 7000);
+  }
+  setInterval(createHeart, 300);
+
+  // SECTION NAVIGATION
+  const continueBtn = document.getElementById('continueBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  continueBtn.onclick = () => {
+    document.getElementById('section1').style.display = 'none';
+    document.getElementById('section2').style.display = 'block';
+  };
+
+  nextBtn.onclick = () => {
+    document.getElementById('section2').style.display = 'none';
+    document.getElementById('yesNoSection').style.display = 'block';
+  };
+
+  // YES/NO BUTTON ACTIONS
+  document.getElementById('yes').onclick = () => {
+    database.ref('proposal').set({ answer: "YES", timestamp: Date.now() });
+    alert("Yay! She said YES! 💖💖💖");
+  }
+
+  document.getElementById('no').onclick = () => {
+    database.ref('proposal').set({ answer: "NO", timestamp: Date.now() });
+    alert("Oh no… she said NO 😢");
+  }
+</script>
+
+</body>
+</html>
